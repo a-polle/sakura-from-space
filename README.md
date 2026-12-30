@@ -19,3 +19,5 @@ Open `index.html` in a browser to run the map offline. The controls and drawing 
 Each row in [parks.csv](data/parks.csv) covers one park on one day. Day 0 is the station’s full-bloom date. The table distinguishes a missing image from one that failed the quality checks. A usable image alone cannot tell us whether the park was in bloom.
 
 Station dates and coordinates were adapted from [JMA observations](https://www.data.jma.go.jp/sakura/data/sakura004_07.html) and [AMeDAS](https://www.jma.go.jp/bosai/amedas/const/amedastable.json). Contains modified Copernicus Sentinel data 2018–2026. Weather data from [NOAA](https://www.ncei.noaa.gov/pub/data/ghcn/daily/) and JMA via [Open-Meteo](https://open-meteo.com/en/docs/previous-runs-api) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Maps adapted from [Natural Earth](https://www.naturalearthdata.com/) and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+The [MIT license](LICENSE) covers the original HTML, CSS and JavaScript. It excludes the study, maps and data.
