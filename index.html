@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sakura from Space · Cherry blossoms in Japan</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="Follow cherry blossom dates across Japan from 2018 to 2026 and see when satellites had a clear view of 30 parks."
+    />
+    <script defer src="data/stations.js"></script>
+    <script defer src="map.js"></script>
+  </head>
+  <body>
+    <main id="top">
+      <header>
+        <h1>
+          Sakura
+          <b lang="ja">桜</b>
+          <small>Japan &nbsp; 2018–2026</small>
+        </h1>
+        <nav>
+          <select aria-label="Season" id="season">
+            <option value="spring">Kyushu to Hokkaido</option>
+            <option value="winter">Okinawa and Amami</option>
+          </select>
+          <select id="year" aria-label="Year"></select>
+        </nav>
+      </header>
+      <p id="intro">
+        Follow the blossom season across Japan, one day at a time.
+        <a href="#timing">When did satellites get a clear view? ↓</a>
+      </p>
+      <section>
+        <div class="chart">
+          <div class="stage">
+            <svg class="map" id="map" viewBox="0 0 3840 2160" aria-label="Japan station map">
+              <image id="base" x="0" y="0" width="3840" height="2160" />
+              <g id="markers"></g>
+            </svg>
+            <div class="datebox">
+              <small>Station observations · JST</small>
+              <h2 id="when"></h2>
+              <div id="count"></div>
+            </div>
+          </div>
+          <div class="legend">
+            <span>
+              <b class="petal">✿</b>
+              &nbsp;Full bloom in the last 5 days
+            </span>
+            <span>
+              <b class="petal">•</b>
+              &nbsp;Earlier full bloom
+            </span>
+            <span>
+              <b>○</b>
+              &nbsp;First flowers
+            </span>
+            <span id="satKey">
+              <b class="mint">◆</b>
+              &nbsp;Usable park image
+            </span>
+            <span id="arcKey">
+              <b class="gold">◔</b>
+              &nbsp;Chance of full bloom in 7 days
+            </span>
+          </div>
+          <div class="play">
+            <button id="play">Play</button>
+            <span id="begin" class="label"></span>
+            <input id="day" aria-label="Date in season" type="range" min="0" max="91" value="31" />
+            <span id="end" class="label"></span>
+          </div>
+        </div>
+        <aside>
+          <label class="tag" for="station">Explore a station</label>
+          <select id="station"></select>
+          <div class="detail">
+            <div class="label">Reported by this date</div>
+            <div class="row">
+              First flowers
+              <strong id="first"></strong>
+            </div>
+            <div class="row">
+              Full bloom
+              <strong id="full"></strong>
+            </div>
+            <p id="status"></p>
+          </div>
+          <div class="detail">
+            <div class="label">
+              Forecast replay
+              <br />
+              Full bloom in the next 7 days
+            </div>
+            <div id="chance"></div>
+            <p id="model"></p>
+          </div>
+          <div class="detail">
+            <div class="label">Nearby park · Sentinel-2</div>
+            <h2 id="park"></h2>
+            <p id="sat"></p>
+          </div>
+          <div class="detail">
+            <div class="label">Season record</div>
+            <p id="final"></p>
+            <button id="jump">Jump to full bloom</button>
+          </div>
+        </aside>
+      </section>
+      <section id="timing" aria-labelledby="timing-title">
+        <div class="explain">
+          <span class="tag">Six springs · 30 parks · 2021–2026</span>
+          <h2 id="timing-title">Which images could help a forecast?</h2>
+          <p>
+            Tokyo reported full bloom on 27 March 2022. The satellite image of Yoyogi Park on 23 March
+            failed our quality checks. The next usable image came a day after full bloom.
+          </p>
+          <p>
+            How often did that happen? We looked at 30 parks over six springs. In
+            <strong>91 of 180</strong>
+            cases, Sentinel-2 captured a usable image within three days of the local station’s full-bloom
+            date. In
+            <strong>31 of those 91</strong>
+            , every usable image in that week came too late to predict it.
+          </p>
+          <p>
+            Our forecast replay allowed two days for delivery and used images up to eight days old. A
+            forecast made the day before full bloom could use images from days −9 to −3. Only
+            <strong>16 of 180</strong>
+            cases had a usable image on day −3, the one day the two windows share.
+          </p>
+          <p>
+            Images from places that usually bloom earlier made little difference to the forecasts.
+            <a href="study.pdf">Read the study</a>
+          </p>
+          <p>
+            <a href="data/coverage.png">Compare all 30 parks</a>
+            ·
+            <a download href="data/parks.csv">Download the CSV</a>
+          </p>
+        </div>
+        <div class="matrix">
+          <label class="label" for="paired">Station and nearby park</label>
+          <select id="paired"></select>
+          <p id="pairnote"></p>
+          <table id="sample-table">
+            <caption>Day 0 is the date the station reported full bloom.</caption>
+            <thead>
+              <tr>
+                <td></td>
+                <th colspan="7" class="before">Forecast window</th>
+                <td colspan="6"></td>
+              </tr>
+              <tr>
+                <td colspan="7"></td>
+                <th colspan="7" class="around">Bloom window</th>
+              </tr>
+              <tr id="offsets">
+                <th scope="col">Year</th>
+              </tr>
+            </thead>
+            <tbody id="samples"></tbody>
+          </table>
+          <div class="legend">
+            <span>
+              <b class="mint">●</b>
+              Usable
+            </span>
+            <span>
+              <b class="gold">×</b>
+              Failed checks
+            </span>
+            <span>
+              <b>·</b>
+              No scene
+            </span>
+          </div>
+          <p>
+            Select a year to see the full-bloom date on the map. A clear image tells us when the
+            satellite could see the park. It cannot confirm which trees were flowering.
+          </p>
+          <button type="button" id="example">Show Tokyo in 2022</button>
+        </div>
+      </section>
+      <footer>
+        <div>
+          <span class="tag">Reading the map</span>
+          <p>
+            The Japan Meteorological Agency (JMA) tracks individual reference trees. Pink flowers mark
+            the five days starting on the reported full-bloom date. Several stations in Hokkaido and all
+            five island stations track varieties other than Somei-yoshino.
+          </p>
+        </div>
+        <div>
+          <span class="tag">About the forecasts</span>
+          <p>
+            The gold arcs show the estimated chance of full bloom in the next seven days. We
+            reconstructed forecasts for 48 stations from 2021 to 2026 using weather and satellite data.
+            These are historical estimates, separate from the JMA observations.
+            <a href="https://github.com/a-polle/sakura-from-space">Code and data</a>
+          </p>
+        </div>
+      </footer>
+      <p>
+        Independent analysis adapted from the Japan Meteorological Agency’s
+        <a href="https://www.data.jma.go.jp/sakura/data/download_ruinenchi.html">
+          historical observations
+        </a>
+        ,
+        <a href="https://www.data.jma.go.jp/sakura/data/sakura003_07.html">first-flower dates</a>
+        ,
+        <a href="https://www.data.jma.go.jp/sakura/data/sakura004_07.html">full-bloom dates</a>
+        and
+        <a href="https://www.jma.go.jp/bosai/amedas/const/amedastable.json">station coordinates</a>
+        . Temperatures from
+        <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/">NOAA GHCN-Daily</a>
+        and JMA GSM forecasts via
+        <a href="https://open-meteo.com/en/docs/previous-runs-api">Open-Meteo</a>
+        (
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        ) were combined and summarised by day. Contains modified Copernicus Sentinel data 2018–2026. Map
+        adapted from
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a>
+        and
+        <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
+          Mapzen Terrain Tiles
+        </a>
+        , including SRTM, GMTED2010 and ETOPO1.
+      </p>
+    </main>
+  </body>
+</html>
